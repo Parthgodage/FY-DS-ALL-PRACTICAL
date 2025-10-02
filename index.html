@@ -1,0 +1,571 @@
+
+a.Demonstrate String Immutability and Use a Multiline String.
+
+Code: 
+#Demonstrating string immutability
+string1 = "Hello"
+print("Original string:", string1)
+
+#Trying to change one character in the string (will cause an error if uncommemted)
+#string1[0] = "h"xd
+
+#Insted, you need to create a new string
+new_string = "h" + string1[1:]
+print("Modified String (new string created):", new_string)
+
+#Multiplication string example
+multiline_string = """This is a multiline string.
+It can span multiple lines.
+It is often used for long text or documentation."""
+print("\nMultiline String:\n", multiline_string)
+
+Output:
+
+
+
+
+
+
+
+
+
+b.Compare and Concatenate Two Strings.
+
+Code:
+# Taking two strings
+string1 = "Python"
+string2 = "Programming"
+
+#Compairing strings
+if string1 == string2:
+    print("Both strings are equal.")
+else:
+    print("Strings are not equal.")
+
+# Concatenating strings
+concatenated = string1 + " " + string2
+print("Concatenated String:", concatenated)
+
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a. Write a Python program to apply indexing and slicing on an array.
+
+Code:
+import array
+
+# Creating an array of integers
+arr = array.array('i', [10, 20, 30, 40, 50, 60, 70])
+
+# Indexing: Accessing elements
+print("Element at index 0:", arr[0])
+print("Element at index 3:", arr[3])
+
+# Slicing: Getting a subarray
+print("Elements from index 1 to 4:", arr[1:5])
+print("Every second element:", arr[::2])
+print("Array in reverse order:", arr[::-1])
+
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b. Write a Python program to add and remove elements from an array.
+
+Code:
+import array
+
+# Creating an array of integers
+arr = array.array('i', [10, 20, 30])
+
+# Adding elements
+arr.append(40) # Add to end
+arr.insert(1, 15) # Insert at index 1
+print("Array after adding elements:", arr)
+
+# Removing elements
+arr.remove(20) # Remove first occurrence of 20
+removed_item = arr.pop() # Remove last element
+
+print("Array after removing elements:", arr)
+print("Popped item:", removed_item)
+
+
+Output:
+
+
+
+
+
+
+
+
+
+a. Write a Python program to add two numbers.
+
+Code:
+# Program to add two numbers
+
+# Input from user
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+# Adding the numbers
+sum = num1 + num2
+
+# Display the result
+print("The sum is:", sum)
+
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b. Write a Python program to calculate the area of a triangle.
+
+Code:
+# Program to calculate the area of a triangle
+
+# Input from user
+base = float(input("Enter the base of the triangle: "))
+height = float(input("Enter the height of the triangle: "))
+
+# Area formula: (1/2) * base * height
+area = 0.5 * base * height
+
+# Display the result
+print("The area of the triangle is:", area)
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a. Write a Python program to find HCF (GCD) of two numbers.
+
+Code:
+# Function to compute HCF using Euclidean algorithm
+def compute_hcf(x, y):
+    while y:
+        x, y = y, x % y
+        return x
+    
+# Input from user
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+
+hcf = compute_hcf(num1, num2)
+print("The HCF (GCD) of", num1, "and", num2, "is", hcf)
+
+
+Output:
+
+
+
+
+
+
+
+
+
+
+b. Write a Python program to convert a decimal number to binary, octal, and hexadecimal.
+
+Code:
+# Input from user
+decimal = int(input("Enter a decimal number: "))
+
+# Conversion
+binary = bin(decimal)
+octal = oct(decimal)
+hexadecimal = hex(decimal)
+
+# Output
+print("Binary:", binary)
+print("Octal:", octal)
+print("Hexadecimal:", hexadecimal)
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a.	Write a Python program to convert Celsius to Fahrenheit.
+
+
+Code:
+# Program to convert Celsius to Fahrenheit
+
+# Input temperature in Celsius
+celsius = float(input("Enter temperature in Celsius: "))
+
+# Convert to Fahrenheit using the formula: F = (C * 9/5) + 32
+fahrenheit = (celsius * 9/5) + 32
+
+# Display the result
+print(f"{celsius}°C is equal to {fahrenheit}°F")
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b. Write a Python program to make a simple calculator (addition, subtraction, multiplication, division).
+
+Code:
+# Simple Calculator Program
+
+def add(x, y):
+    return x + y
+def subtract(x, y):
+    return x - y
+def multiply(x, y):
+    return x * y
+def divide(x, y):
+    if y != 0:
+        return x / y
+    else:
+        return "Cannot divide by zero"
+    
+# Display the menu
+print("Select operation:")
+print("1. Addition")
+print("2. Subtraction")
+print("3. Multiplication")
+print("4. Division")
+
+# Get user input
+choice = input("Enter choice (1/2/3/4): ")
+# Check if the choice is valid
+if choice in ['1', '2', '3', '4']:
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    if choice == '1':
+        print("Result:", add(num1, num2))
+    elif choice == '2':
+        print("Result:", subtract(num1, num2))
+    elif choice == '3':
+        print("Result:", multiply(num1, num2))
+    elif choice == '4':
+        print("Result:", divide(num1, num2))
+    else:
+        print("Invalid input. Please select a valid option (1/2/3/4).")
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a. Write a Python program to check whether a number is even or odd.
+
+Code:
+num = int(input("Enter a number: "))
+if num % 2 == 0:
+    print(num, "is an even number.")
+else:
+    print(num, "is an odd number.")
+
+Output:
+
+
+b. Write a Python program to find the largest among three numbers.
+
+Code:
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+num3 = float(input("Enter third number: "))
+if(num1 >= num2) and (num1 >= num3):
+    largest =num1
+elif (num2 >= num1) and (num2 >= num3):
+    largest = num2
+else:
+    largest = num3
+print("The largest number is: ",largest)
+
+Output:
+
+
+
+
+
+
+a. Write a Python program to check whether an entered number is Armstrong or not using a while loop.
+
+Code:
+num=int(input("Enter a number:"))
+temp=num #copy the number into another variable
+sum=0 #start with sum=0
+while temp>0: #loop until temp become 0
+    digit=temp%10 #get the last digit
+    sum+=digit**3 #add cube
+    temp//=10 #remove last digit
+if sum==num: #compare the original number
+    print("Armstrong number")
+else:
+    print("Not an Armstrong number")
+
+
+Output:
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b. Write a Python program to demonstrate the use of break and continue statements in loops..
+
+Code:
+for i in range (1,10):
+    if i==5:
+        print("skipping 5 using continue")
+        continue #skip the rest of the loop when i is 5
+    if i==8:
+        print ("Breaking loop at 8")
+        break #Stop the loop completely when i is 8
+    print("Number:",i)
+        
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a. Write a Python program using various datatypes and check their
+types.
+
+Code:
+# Python program to demonstrate various data types and check their types
+
+# Integer
+a = 10
+print("Value:", a, "Type:", type(a))
+
+# Float
+b = 3.14
+print("Value:", b, "Type:", type(b))
+
+# String
+c = "Hello, Python!"
+print("Value:", c, "Type:", type(c))
+
+# Boolean
+d = True
+print("Value:", d, "Type:", type(d))
+
+# List
+e = [1, 2, 3, 4, 5]
+print("Value:", e, "Type:", type(e))
+
+# Tuple
+f = (10, 20, 30)
+print("Value:", f, "Type:", type(f))
+
+# Set
+g = {1, 2, 3}
+print("Value:", g, "Type:", type(g))
+
+# Dictionary
+h = {"name": "Alice", "age": 25}
+print("Value:", h, "Type:", type(h))
+
+
+Output:
+
+
+b. Write a Python program to perform Input and Output operations (accept a message and display it).
+
+Code:
+# Python program to perform input and output operations
+
+# Accepting user input
+message = input("Enter a message: ")
+
+# Displaying the input message
+print("You entered:", message)
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+a) Python program to remove punctuation from a string.
+
+Code:
+import string
+
+#Input string
+text="Hello!!!,How are you??Hope you're doing well..."
+
+#Remove punctuation
+no_punct=""
+for char in text:
+    if char not in string.punctuation:
+        no_punct+=char
+
+print("Original string:",text)
+print("String without punctuation:",no_punct)
+
+Output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+b) Python program to check whether a string is palindrome or not
+
+Code:
+#Input string
+s=input("Enter a string:")
+
+#Remove space and convert to lowercase
+s_cleaned=s.replace("","").lower()
+
+#Check palindrome
+if s_cleaned==s_cleaned[::-1]:
+    print("The string is a palindrome.")
+else:
+    print("The string is not a palindrome.")
+
+Output:
+
